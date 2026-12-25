@@ -1,0 +1,165 @@
+
+import random
+snake = [[2, 2]]
+food = [5, 5]
+score = 0
+print("WELCOME TO SNAKE GAME")
+print("O = Snake | X = Food")
+print("W = Up, S = Down, A = Left, D = Right")
+for turn in range(10):
+    for y in range(10):
+        for x in range(10):
+            if [x, y] in snake:
+                print("O", end=" ")
+            elif [x, y] == food:
+                print("X", end=" ")
+            else:
+                print(".", end=" ")
+        print()
+    print("Score:", score)
+    move = input("Enter move (W/A/S/D): ").upper()
+    x, y = snake[0]
+    if move == "W":
+        y -= 1
+    elif move == "S":
+        y += 1
+    elif move == "A":
+        x -= 1
+    elif move == "D":
+        x += 1
+    else:
+        print("Invalid move!")
+        continue
+    new_head = [x, y]
+    if (x < 0 or x >= 10 or y < 0 or y >= 10
+            or new_head in snake):
+        print("GAME OVER!")
+        break
+    snake.insert(0, new_head)
+    if new_head == food:
+        score += 1
+        while True:
+            food = [random.randint(0, 9),
+                    random.randint(0, 9)]
+            if food not in snake:
+                break
+    else:
+        snake.pop()
+print("FINAL SCORE:", score)
+print("THANK YOU!")
+
+OUTPUT:
+WELCOME TO SNAKE GAME
+O = Snake | X = Food
+W = Up, S = Down, A = Left, D = Right
+. . . . . . . . . . 
+. . . . . . . . . . 
+. . O . . . . . . . 
+. . . . . . . . . . 
+. . . . . . . . . . 
+. . . . . X . . . . 
+. . . . . . . . . . 
+. . . . . . . . . . 
+. . . . . . . . . . 
+. . . . . . . . . . 
+Score: 0
+Enter move (W/A/S/D): D
+. . . . . . . . . . 
+. . . . . . . . . . 
+. . . O . . . . . . 
+. . . . . . . . . . 
+. . . . . . . . . . 
+. . . . . X . . . . 
+. . . . . . . . . . 
+. . . . . . . . . . 
+. . . . . . . . . . 
+. . . . . . . . . . 
+Score: 0
+Enter move (W/A/S/D): D
+. . . . . . . . . . 
+. . . . . . . . . . 
+. . . . O . . . . . 
+. . . . . . . . . . 
+. . . . . . . . . . 
+. . . . . X . . . . 
+. . . . . . . . . . 
+. . . . . . . . . . 
+. . . . . . . . . . 
+. . . . . . . . . . 
+Score: 0
+Enter move (W/A/S/D): S
+. . . . . . . . . . 
+. . . . . . . . . . 
+. . . . . . . . . . 
+. . . . O . . . . . 
+. . . . . . . . . . 
+. . . . . X . . . . 
+. . . . . . . . . . 
+. . . . . . . . . . 
+. . . . . . . . . . 
+. . . . . . . . . . 
+Score: 0
+Enter move (W/A/S/D): D
+. . . . . . . . . . 
+. . . . . . . . . . 
+. . . . . . . . . . 
+. . . . . O . . . . 
+. . . . . . . . . . 
+. . . . . X . . . . 
+. . . . . . . . . . 
+. . . . . . . . . . 
+. . . . . . . . . . 
+. . . . . . . . . . 
+Score: 0
+Enter move (W/A/S/D): D
+. . . . . . . . . . 
+. . . . . . . . . . 
+. . . . . . . . . . 
+. . . . . . O . . . 
+. . . . . . . . . . 
+. . . . . X . . . . 
+. . . . . . . . . . 
+. . . . . . . . . . 
+. . . . . . . . . . 
+. . . . . . . . . . 
+Score: 0
+Enter move (W/A/S/D): D
+. . . . . . . . . . 
+. . . . . . . . . . 
+. . . . . . . . . . 
+. . . . . . . O . . 
+. . . . . . . . . . 
+. . . . . X . . . . 
+. . . . . . . . . . 
+. . . . . . . . . . 
+. . . . . . . . . . 
+. . . . . . . . . . 
+Score: 0
+Enter move (W/A/S/D): D
+. . . . . . . . . . 
+. . . . . . . . . . 
+. . . . . . . . . . 
+. . . . . . . . O . 
+. . . . . . . . . . 
+. . . . . X . . . . 
+. . . . . . . . . . 
+. . . . . . . . . . 
+. . . . . . . . . . 
+. . . . . . . . . . 
+Score: 0
+Enter move (W/A/S/D): D
+. . . . . . . . . . 
+. . . . . . . . . . 
+. . . . . . . . . . 
+. . . . . . . . . O 
+. . . . . . . . . . 
+. . . . . X . . . . 
+. . . . . . . . . . 
+. . . . . . . . . . 
+. . . . . . . . . . 
+. . . . . . . . . . 
+Score: 0
+Enter move (W/A/S/D): D
+GAME OVER!
+FINAL SCORE: 0
+THANK YOU!
